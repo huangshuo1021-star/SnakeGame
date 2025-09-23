@@ -1,0 +1,271 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #333;
+}
+
+.game-container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+}
+
+h1 {
+    color: #4a5568;
+    margin-bottom: 20px;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f7fafc;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.score {
+    color: #38a169;
+}
+
+.high-score {
+    color: #3182ce;
+}
+
+#gameCanvas {
+    border: 3px solid #4a5568;
+    border-radius: 10px;
+    background: #2d3748;
+    margin: 20px 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.game-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+#startBtn {
+    background: #38a169;
+    color: white;
+}
+
+#startBtn:hover {
+    background: #2f855a;
+}
+
+#pauseBtn {
+    background: #d69e2e;
+    color: white;
+}
+
+#pauseBtn:hover {
+    background: #b7791f;
+}
+
+#restartBtn {
+    background: #e53e3e;
+    color: white;
+}
+
+#restartBtn:hover {
+    background: #c53030;
+}
+
+.game-over {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.98);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    z-index: 1000;
+}
+
+.game-over h2 {
+    color: #e53e3e;
+    margin-bottom: 15px;
+    font-size: 2em;
+}
+
+.game-over p {
+    margin-bottom: 20px;
+    font-size: 1.2em;
+    color: #4a5568;
+}
+
+#playAgainBtn {
+    background: #3182ce;
+    color: white;
+}
+
+#playAgainBtn:hover {
+    background: #2c5282;
+}
+
+.instructions {
+    margin-top: 20px;
+    padding: 15px;
+    background: #edf2f7;
+    border-radius: 10px;
+    font-size: 0.9em;
+    color: #4a5568;
+}
+
+.instructions p {
+    margin: 5px 0;
+}
+
+/* 速度控制样式 */
+.speed-control {
+    margin: 20px 0;
+    padding: 15px;
+    background: #f7fafc;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.speed-control label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #4a5568;
+    font-size: 1.1em;
+}
+
+#speedSlider {
+    width: 80%;
+    height: 8px;
+    border-radius: 4px;
+    background: #cbd5e0;
+    outline: none;
+    margin: 10px 0;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+#speedSlider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #3182ce;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+#speedSlider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #3182ce;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+#speedValue {
+    display: inline-block;
+    margin-left: 10px;
+    font-weight: bold;
+    color: #3182ce;
+    font-size: 1.1em;
+    min-width: 40px;
+}
+
+.speed-labels {
+    display: flex;
+    justify-content: space-between;
+    width: 80%;
+    margin: 5px auto 0;
+    font-size: 0.8em;
+    color: #718096;
+}
+
+.speed-labels span {
+    flex: 1;
+    text-align: center;
+}
+
+.speed-labels span:first-child {
+    margin-left: 5px;
+}
+
+.speed-labels span:last-child {
+    margin-right: 5px;
+}
+
+/* 速度等级颜色 */
+.speed-slow { color: #38a169; }
+.speed-medium { color: #d69e2e; }
+.speed-fast { color: #e53e3e; }
+
+@media (max-width: 600px) {
+    .game-container {
+        padding: 20px;
+        margin: 10px;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    #gameCanvas {
+        width: 100%;
+        height: auto;
+    }
+    
+    .game-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn {
+        width: 200px;
+    }
+}

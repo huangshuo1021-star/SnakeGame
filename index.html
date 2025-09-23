@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>贪吃蛇游戏</h1>
+        <div class="game-info">
+            <div class="score">得分: <span id="score">0</span></div>
+            <div class="high-score">最高分: <span id="high-score">0</span></div>
+        </div>
+        
+        <div class="speed-control">
+            <label for="speedSlider">游戏速度:</label>
+            <input type="range" id="speedSlider" min="5" max="500" value="300" step="15">
+            <span id="speedValue">300</span>
+            <div class="speed-labels">
+                <span>超慢</span>
+                <span>很慢</span>
+                <span>慢</span>
+                <span>中</span>
+                <span>快</span>
+            </div>
+        </div>
+        <canvas id="gameCanvas" width="400" height="400"></canvas>
+        <div class="game-controls">
+            <button id="startBtn" class="btn">开始游戏</button>
+            <button id="pauseBtn" class="btn">暂停</button>
+            <button id="restartBtn" class="btn">重新开始</button>
+        </div>
+        <div class="game-over" id="gameOver" style="display: none;">
+            <h2>游戏结束!</h2>
+            <p>最终得分: <span id="finalScore">0</span></p>
+            <button id="playAgainBtn" class="btn">再玩一次</button>
+        </div>
+        <div class="instructions">
+            <p>使用方向键控制蛇的移动</p>
+            <p>吃到食物可以增长并获得分数</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
